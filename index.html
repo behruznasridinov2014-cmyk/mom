@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Для Мамы ❤️</title>
+    <style>
+        /* CSS СТИЛИ (Дизайн Apple) */
+        body {
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-container { width: 90%; max-width: 500px; }
+
+        .hidden { display: none; }
+
+        /* Кнопка */
+        .start-btn {
+            padding: 20px 40px;
+            font-size: 20px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        /* Таймер */
+        #countdown { font-size: 100px; font-weight: 200; }
+
+        /* Фото */
+        .photo-frame {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(255,255,255,0.1);
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .quote {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="step1">
+            <button class="start-btn" onclick="startProject()">Открыть подарок 🎁</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div id="countdown">10</div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <img src="" id="photo" class="photo-frame">
+            <p id="text" class="quote"></p>
+        </div>
+    </div>
+
+    <script>
+        // JS ЛОГИКА (Работа сайта)
+        const content = [
+            { img: 'jpg.1', text: 'Мама, ты самая лучшая!' },
+            { img: 'jpg.2', text: 'Спасибо за твою доброту.' },
+            { img: 'jpg.3', text: 'Я очень тебя люблю.' },
+            { img: 'jpg.4', text: 'Ты — мой главный герой.' },
+            { img: 'jpg.5', text: 'Пусть каждый день будет счастливым!' }
+        ];
+
+        function startProject() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            
+            let count = 10;
+            let timer = setInterval(() => {
+                count--;
+                document.getElementById('countdown').innerText = count;
+                if (count === 0) {
+                    clearInterval(timer);
+                    showGallery();
+                }
+            }, 1000);
+        }
+
+        function showGallery() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            
+            let i = 0;
+            function next() {
+                if (i < content.length) {
+                    document.getElementById('photo').src = content[i].img;
+                    document.getElementById('text').innerText = content[i].text;
+                    i++;
+                    setTimeout(next, 5000); // Смена через 5 секунд
+                } else {
+                    document.getElementById('text').innerText = "Это всё для тебя! ❤️";
+                    document.getElementById('photo').style.display = "none";
+                }
+            }
+            next();
+        }
+    </script>
+</body>
+</html>
